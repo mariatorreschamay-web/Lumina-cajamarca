@@ -1,1264 +1,639 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumi Aroma | Velas artesanales de soya · Cajamarca</title>
-  <meta name="description" content="Lumi Aroma: velas artesanales de cera de soya, hechas a mano en Cajamarca, Perú. Enciende tu calma.">
-  <meta name="theme-color" content="#F5EBDD">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ============================================
-       VARIABLES DE MARCA
-       ============================================ */
-    :root {
-      --ambar: #D9953B;
-      --ambar-oscuro: #BF7A26;
-      --crema: #F5EBDD;
-      --crema-clara: #FBF6EE;
-      --marron: #4A3426;
-      --marron-suave: #6E5649;
-      --salvia: #8A9A7B;
-      --salvia-oscuro: #6E7E61;
-      --salvia-claro: #E6ECDF;
-      --sombra: 0 14px 34px -16px rgba(74, 52, 38, .35);
-      --radio: 22px;
-    }
-
-    /* ============================================
-       BASE (mobile first)
-       ============================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-
-    body {
-      font-family: 'Montserrat', system-ui, sans-serif;
-      background: var(--crema);
-      color: var(--marron);
-      line-height: 1.65;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .logo {
-      font-family: 'Playfair Display', Georgia, serif;
-      line-height: 1.15;
-      font-weight: 600;
-    }
-
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; }
-
-    .container {
-      width: min(1140px, 100% - 2.5rem);
-      margin-inline: auto;
-    }
-
-    section { padding: 4.5rem 0; position: relative; }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: .74rem;
-      font-weight: 600;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--salvia-oscuro);
-      margin-bottom: .8rem;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 2.9rem;
-    }
-    .section-head h2 {
-      font-size: clamp(1.9rem, 4.2vw, 2.7rem);
-      margin-bottom: .8rem;
-    }
-    .section-head p { color: var(--marron-suave); }
-
-    /* ============================================
-       BOTONES
-       ============================================ */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      min-height: 50px;
-      padding: .95rem 1.6rem;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      font: 600 .95rem/1 'Montserrat', sans-serif;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    .btn-ambar {
-      background: var(--ambar);
-      color: var(--marron);
-      box-shadow: 0 10px 22px -10px rgba(191, 122, 38, .9);
-    }
-    .btn-ambar:hover { background: var(--ambar-oscuro); color: #fff; }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--marron);
-      border-color: var(--marron);
-    }
-    .btn-outline:hover { background: var(--marron); color: var(--crema); }
-
-    .btn-salvia {
-      background: var(--salvia-oscuro);
-      color: #fff;
-      box-shadow: 0 10px 22px -12px rgba(110, 126, 97, .9);
-    }
-    .btn-salvia:hover { background: #5C6B50; }
-
-    .btn-block { width: 100%; }
-
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--salvia);
-      outline-offset: 3px;
-      border-radius: 8px;
-    }
-
-    /* ============================================
-       HEADER
-       ============================================ */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(245, 235, 221, .92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: box-shadow .3s ease;
-    }
-    .site-header.scrolled { box-shadow: 0 6px 22px -14px rgba(74, 52, 38, .45); }
-
-    .header-inner {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      text-decoration: none;
-      font-size: 1.35rem;
-      color: var(--marron);
-    }
-    .logo small {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: .62rem;
-      font-weight: 500;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--salvia-oscuro);
-      margin-top: -2px;
-    }
-    .logo-mark { width: 34px; height: 34px; }
-
-    .nav-toggle {
-      background: none;
-      border: 0;
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      color: var(--marron);
-    }
-    .nav-toggle span,
-    .nav-toggle span::before,
-    .nav-toggle span::after {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 2px;
-      position: relative;
-      transition: transform .3s ease, background .3s ease;
-    }
-    .nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; }
-    .nav-toggle span::before { top: -7px; }
-    .nav-toggle span::after { top: 7px; }
-    .nav-toggle[aria-expanded="true"] span { background: transparent; }
-    .nav-toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
-    .nav-toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
-
-    .nav {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      gap: .25rem;
-      background: var(--crema-clara);
-      padding: 1rem 1.25rem 1.5rem;
-      box-shadow: 0 18px 30px -20px rgba(74, 52, 38, .4);
-    }
-    .nav.open { display: flex; }
-    .nav a {
-      text-decoration: none;
-      font-weight: 500;
-      padding: .85rem .5rem;
-      border-bottom: 1px solid rgba(74, 52, 38, .08);
-    }
-    .nav a:last-child { border-bottom: 0; }
-    .nav .btn { margin-top: .75rem; border-bottom: 0; padding: .9rem; }
-
-    /* ============================================
-       HERO
-       ============================================ */
-    .hero { padding: 3rem 0 4rem; overflow: hidden; }
-
-    .hero-grid {
-      display: grid;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.6rem, 9vw, 4.6rem);
-      margin-bottom: 1.1rem;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--ambar-oscuro);
-      font-weight: 500;
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--marron-suave);
-      max-width: 520px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: grid;
-      gap: .8rem;
-      margin-bottom: 2rem;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .55rem;
-    }
-    .badge {
-      background: var(--crema-clara);
-      border: 1px solid rgba(138, 154, 123, .45);
-      padding: .45rem .95rem;
-      border-radius: 999px;
-      font-size: .8rem;
-      font-weight: 500;
-      color: var(--marron);
-    }
-
-    .hero-visual {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      max-width: 430px;
-      width: 100%;
-      margin-inline: auto;
-      display: grid;
-      place-items: center;
-    }
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      inset: 4%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 149, 59, .45) 0%, rgba(217, 149, 59, .12) 45%, transparent 70%);
-      filter: blur(6px);
-      animation: glow 5s ease-in-out infinite;
-    }
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      width: 78%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px dashed rgba(138, 154, 123, .6);
-      animation: spin 40s linear infinite;
-    }
-    .hero-visual svg {
-      position: relative;
-      z-index: 1;
-      width: min(70%, 290px);
-      height: auto;
-    }
-    .flame { transform-origin: 120px 120px; animation: flicker 2.8s ease-in-out infinite; }
-
-    @keyframes flicker {
-      0%, 100% { transform: scale(1) translateY(0); }
-      40% { transform: scale(1.04, 1.07) translateY(-2px); }
-      70% { transform: scale(.97, 1.03) translateY(1px); }
-    }
-    @keyframes glow {
-      0%, 100% { opacity: .85; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.05); }
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ============================================
-       MANIFIESTO (mensaje comercial)
-       ============================================ */
-    .manifesto {
-      background: var(--salvia-claro);
-      padding: 3.2rem 0;
-    }
-    .manifesto blockquote {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(1.25rem, 3vw, 1.7rem);
-      line-height: 1.5;
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
-      color: var(--marron);
-    }
-    .manifesto strong { font-style: normal; color: var(--salvia-oscuro); font-weight: 600; }
-
-    /* ============================================
-       PRODUCTO Y BENEFICIOS
-       ============================================ */
-    .benefits {
-      display: grid;
-      gap: 1.1rem;
-    }
-    .card {
-      background: var(--crema-clara);
-      border-radius: var(--radio);
-      padding: 1.8rem 1.6rem;
-      box-shadow: 0 6px 20px -16px rgba(74, 52, 38, .45);
-      transition: transform .3s ease, box-shadow .3s ease;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
-
-    .benefit-num {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 2rem;
-      color: var(--ambar);
-      line-height: 1;
-      margin-bottom: .9rem;
-    }
-    .card h3 { font-size: 1.25rem; margin-bottom: .5rem; }
-    .card p { color: var(--marron-suave); font-size: .95rem; }
-
-    .scents {
-      margin-top: 3.2rem;
-      background: var(--crema-clara);
-      border-radius: var(--radio);
-      padding: 2.2rem 1.6rem;
-      text-align: center;
-      box-shadow: 0 6px 20px -16px rgba(74, 52, 38, .45);
-    }
-    .scents h3 { font-size: 1.5rem; margin-bottom: .5rem; }
-    .scents > p { color: var(--marron-suave); max-width: 600px; margin: 0 auto 1.6rem; font-size: .95rem; }
-
-    .scent-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: .7rem;
-    }
-    .scent {
-      padding: .7rem 1.2rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--salvia);
-      font-weight: 500;
-      font-size: .9rem;
-      color: var(--marron);
-      background: #fff;
-    }
-    .scent.live {
-      background: var(--ambar);
-      border-color: var(--ambar);
-      color: var(--marron);
-      font-weight: 600;
-    }
-    .scent.soon { color: var(--salvia-oscuro); border-style: dashed; }
-    .scent-note { margin-top: 1.2rem; font-size: .85rem; color: var(--salvia-oscuro); font-weight: 500; }
-
-    /* ============================================
-       CATÁLOGO
-       ============================================ */
-    .catalog { background: linear-gradient(180deg, var(--crema) 0%, #F1E3CE 100%); }
-
-    .products { display: grid; gap: 1.5rem; }
-
-    .product {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      background: var(--crema-clara);
-      border-radius: var(--radio);
-      padding: 1.4rem 1.4rem 1.8rem;
-      box-shadow: 0 8px 24px -18px rgba(74, 52, 38, .5);
-      transition: transform .3s ease, box-shadow .3s ease;
-    }
-    .product:hover { transform: translateY(-5px); box-shadow: var(--sombra); }
-    .product.featured { border: 2px solid var(--ambar); }
-
-    .product-tag {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: var(--ambar);
-      color: var(--marron);
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: .4rem .7rem;
-      border-radius: 999px;
-      max-width: 70%;
-      text-align: center;
-      line-height: 1.2;
-    }
-
-    .art {
-      height: 180px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, #EFE0C9, #F7EEE1);
-      display: grid;
-      place-items: center;
-      margin-bottom: 1.4rem;
-    }
-    .art.salvia { background: linear-gradient(160deg, #D5DECA, #EEF2E8); }
-
-    .jar {
-      position: relative;
-      width: 104px;
-      height: 124px;
-      border-radius: 18px 18px 28px 28px;
-      background: linear-gradient(180deg, #FFFCF6, #E8D3B3);
-      border: 2px solid rgba(217, 149, 59, .5);
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 -10px 18px rgba(217, 149, 59, .15);
-    }
-    .jar::before {
-      content: "";
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      width: 2px;
-      height: 14px;
-      background: var(--marron);
-      transform: translateX(-50%);
-    }
-    .jar span {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: .95rem;
-      color: var(--marron);
-      text-align: center;
-      line-height: 1.2;
-      padding: 0 .4rem;
-    }
-    .jar-combo { width: 160px; }
-    .jar-combo .pair { display: flex; gap: .6rem; }
-    .jar-combo .jar { width: 70px; height: 96px; }
-    .jar-combo .jar span { font-size: .75rem; }
-
-    .product h3 { font-size: 1.4rem; margin-bottom: .25rem; }
-    .product .meta { font-size: .85rem; color: var(--salvia-oscuro); font-weight: 500; margin-bottom: 1rem; }
-
-    .features { list-style: none; margin-bottom: 1.4rem; flex-grow: 1; }
-    .features li {
-      position: relative;
-      padding-left: 1.6rem;
-      margin-bottom: .45rem;
-      font-size: .92rem;
-      color: var(--marron-suave);
-    }
-    .features li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: .5em;
-      width: 10px;
-      height: 6px;
-      border-left: 2px solid var(--ambar);
-      border-bottom: 2px solid var(--ambar);
-      transform: rotate(-45deg);
-    }
-
-    .price {
-      display: flex;
-      align-items: baseline;
-      gap: .35rem;
-      margin-bottom: 1.2rem;
-    }
-    .price .currency { font-size: 1rem; font-weight: 600; color: var(--marron-suave); }
-    .price .amount { font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--marron); }
-    .price .per { font-size: .85rem; color: var(--marron-suave); margin-left: .3rem; }
-
-    .promo-note {
-      background: #FFF4E2;
-      border-left: 3px solid var(--ambar);
-      padding: .7rem .9rem;
-      border-radius: 10px;
-      font-size: .85rem;
-      margin-bottom: 1.2rem;
-      color: var(--marron);
-    }
-
-    .saving {
-      font-size: .85rem;
-      color: var(--salvia-oscuro);
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-    }
-
-    .catalog-foot {
-      text-align: center;
-      margin-top: 2.5rem;
-      font-size: .9rem;
-      color: var(--marron-suave);
-    }
-    .catalog-foot a { color: var(--salvia-oscuro); font-weight: 600; }
-
-    /* ============================================
-       CÓMO PEDIR Y ENTREGAS
-       ============================================ */
-    .steps {
-      list-style: none;
-      display: grid;
-      gap: 1.1rem;
-      counter-reset: paso;
-      margin-bottom: 4rem;
-    }
-    .step {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      background: var(--crema-clara);
-      border-radius: var(--radio);
-      padding: 1.4rem;
-      box-shadow: 0 6px 20px -16px rgba(74, 52, 38, .45);
-    }
-    .step-num {
-      flex-shrink: 0;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--salvia-claro);
-      color: var(--salvia-oscuro);
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-    }
-    .step h3 { font-size: 1.1rem; margin-bottom: .2rem; }
-    .step p { font-size: .92rem; color: var(--marron-suave); }
-
-    .sub-title {
-      text-align: center;
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      margin-bottom: .6rem;
-    }
-    .sub-lead {
-      text-align: center;
-      color: var(--marron-suave);
-      max-width: 600px;
-      margin: 0 auto 2.2rem;
-      font-size: .95rem;
-    }
-
-    .delivery { display: grid; gap: 1.1rem; }
-    .delivery .card { border-top: 4px solid var(--salvia); }
-    .delivery .card:nth-child(2) { border-top-color: var(--ambar); }
-    .delivery .card:nth-child(3) { border-top-color: var(--salvia-oscuro); }
-    .delivery .tag {
-      display: inline-block;
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--salvia-oscuro);
-      margin-bottom: .6rem;
-    }
-    .delivery h3 { font-size: 1.25rem; margin-bottom: .5rem; }
-    .delivery p { font-size: .93rem; color: var(--marron-suave); }
-
-    .direct-sale {
-      margin-top: 2.5rem;
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.1rem;
-      color: var(--marron);
-    }
-
-    /* ============================================
-       CONTACTO
-       ============================================ */
-    .contact-box {
-      background: var(--marron);
-      color: var(--crema);
-      border-radius: 28px;
-      padding: 2.6rem 1.6rem;
-      display: grid;
-      gap: 2.2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .contact-box::after {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      right: -120px;
-      top: -120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 149, 59, .35), transparent 70%);
-      pointer-events: none;
-    }
-    .contact-box h2 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      margin-bottom: .7rem;
-      color: var(--crema-clara);
-    }
-    .contact-box p { color: #E7D9C6; max-width: 480px; }
-    .contact-box .eyebrow { color: #C9D3BE; }
-
-    .contact-cta { display: grid; gap: .9rem; position: relative; z-index: 1; }
-    .phone {
-      font-size: 1.05rem;
-      color: #E7D9C6;
-      text-align: center;
-    }
-    .phone strong { color: var(--ambar); font-size: 1.25rem; letter-spacing: .04em; }
-
-    .socials {
-      display: grid;
-      gap: .9rem;
-      position: relative;
-      z-index: 1;
-    }
-    .social {
-      display: flex;
-      align-items: center;
-      gap: .9rem;
-      padding: 1rem 1.2rem;
-      border-radius: 16px;
-      background: rgba(251, 246, 238, .07);
-      border: 1px solid rgba(251, 246, 238, .15);
-      text-decoration: none;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .social:hover { background: rgba(251, 246, 238, .15); transform: translateX(4px); }
-    .social-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--ambar);
-      color: var(--marron);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .social strong { display: block; color: var(--crema-clara); font-size: 1rem; }
-    .social small { color: #D8C9B5; font-size: .82rem; }
-
-    /* ============================================
-       FOOTER
-       ============================================ */
-    .site-footer {
-      background: #3A2A20;
-      color: #D8C9B5;
-      padding: 3rem 0 2rem;
-      font-size: .88rem;
-    }
-    .footer-grid { display: grid; gap: 1.8rem; text-align: center; }
-    .site-footer .logo { color: var(--crema-clara); justify-content: center; }
-    .site-footer .logo small { color: #B9C6AE; }
-    .footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; color: var(--ambar); font-size: 1.05rem; margin-top: .6rem; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; list-style: none; }
-    .footer-links a { text-decoration: none; color: #E7D9C6; }
-    .footer-links a:hover { color: var(--ambar); }
-    .footer-credits { border-top: 1px solid rgba(251, 246, 238, .12); padding-top: 1.4rem; line-height: 1.7; }
-    .footer-credits .school { color: #B9C6AE; }
-
-    /* Botón flotante WhatsApp */
-    .wa-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 90;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--salvia-oscuro);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 14px 28px -10px rgba(74, 52, 38, .6);
-      transition: transform .2s ease;
-    }
-    .wa-float:hover { transform: scale(1.07); }
-    .wa-float svg { width: 28px; height: 28px; }
-
-    /* Animación de aparición al hacer scroll */
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .js .reveal.visible { opacity: 1; transform: none; }
-
-    /* ============================================
-       TABLET (≥ 640px)
-       ============================================ */
-    @media (min-width: 640px) {
-      .hero-actions { grid-template-columns: 1fr 1fr; }
-      .hero-actions .btn { width: 100%; }
-      .benefits { grid-template-columns: repeat(2, 1fr); }
-      .products { grid-template-columns: repeat(2, 1fr); }
-      .delivery { grid-template-columns: repeat(3, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr; }
-      .contact-box { grid-template-columns: 1.1fr .9fr; padding: 3.2rem; }
-      .contact-cta { align-content: center; }
-      .socials { align-content: center; }
-    }
-
-    /* ============================================
-       ESCRITORIO (≥ 960px)
-       ============================================ */
-    @media (min-width: 960px) {
-      section { padding: 6rem 0; }
-
-      .nav-toggle { display: none; }
-      .nav {
-        display: flex;
-        position: static;
-        flex-direction: row;
-        align-items: center;
-        gap: 1.8rem;
-        background: none;
-        padding: 0;
-        box-shadow: none;
-      }
-      .nav a {
-        border: 0;
-        padding: 0;
-        font-size: .92rem;
-        font-weight: 500;
-        position: relative;
-        text-decoration: none;
-      }
-      .nav a:not(.btn)::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -6px;
-        width: 0;
-        height: 2px;
-        background: var(--ambar);
-        transition: width .25s ease;
-      }
-      .nav a:not(.btn):hover::after { width: 100%; }
-      .nav .btn { margin: 0; padding: .75rem 1.3rem; min-height: 44px; }
-
-      .hero { padding: 5rem 0 6rem; }
-      .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; }
-      .hero-actions { display: flex; flex-wrap: wrap; }
-      .hero-actions .btn { width: auto; }
-
-      .benefits { grid-template-columns: repeat(4, 1fr); }
-      .products { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-      .product.featured { transform: translateY(-10px); }
-      .product.featured:hover { transform: translateY(-14px); }
-
-      .steps { grid-template-columns: repeat(4, 1fr); }
-      .step { flex-direction: column; }
-
-      .contact-box { padding: 4rem; }
-    }
-
-    /* ============================================
-       ACCESIBILIDAD: movimiento reducido
-       ============================================ */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .js .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumi Aroma | Velas Artesanales de Soya en Cajamarca</title>
+<meta name="description" content="Lumi Aroma: velas artesanales de cera de soya, hechas a mano en Cajamarca, Perú. Enciende tu calma. Vela Clásica S/19, Personalizada S/21 y Combo Calma S/36.">
+<meta name="theme-color" content="#F5EBDD">
+<meta property="og:title" content="Lumi Aroma | Enciende tu calma">
+<meta property="og:description" content="Velas artesanales de cera de soya hechas a mano en Cajamarca. Haz una pausa, enciende tu calma.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Lumi Aroma",
+  "slogan": "Enciende tu calma",
+  "description": "Velas artesanales de cera de soya hechas a mano en Cajamarca, Perú.",
+  "telephone": "+51-982-130-427",
+  "priceRange": "S/ 19 - S/ 36",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cajamarca",
+    "addressCountry": "PE"
+  },
+  "sameAs": [
+    "https://www.instagram.com/lumiaroma",
+    "https://www.tiktok.com/@lumiaroma"
+  ]
+}
+</script>
+
+<style>
+:root{
+  --ambar:#D9953B;
+  --ambar-dark:#B97824;
+  --crema:#F5EBDD;
+  --crema-2:#FBF6EE;
+  --marron:#4A3426;
+  --marron-2:#6E5649;
+  --marron-dark:#38271D;
+  --salvia:#8A9A7B;
+  --salvia-dark:#68775C;
+  --salvia-light:#E7EDDF;
+  --white:#FFFFFF;
+  --shadow:0 20px 45px -20px rgba(74,52,38,.35);
+  --radius:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,sans-serif;
+  background:var(--crema);
+  color:var(--marron);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--ambar);color:var(--marron)}
+img{max-width:100%;display:block}
+a{color:inherit}
+section[id]{scroll-margin-top:96px}
+.container{width:min(1160px,calc(100% - 2.5rem));margin-inline:auto}
+h1,h2,h3,.brand-name{font-family:'Playfair Display',Georgia,serif;line-height:1.12}
+:focus-visible{outline:3px solid var(--salvia);outline-offset:3px;border-radius:8px}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--marron);color:#fff;padding:.8rem 1rem;z-index:200}
+.skip-link:focus{left:1rem;top:1rem}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:52px;padding:.95rem 1.55rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid transparent;
+  cursor:pointer;transition:.25s ease;text-align:center;
+}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ambar);color:var(--marron);box-shadow:0 12px 24px -12px rgba(185,120,36,.8)}
+.btn-primary:hover{background:var(--ambar-dark);color:#fff}
+.btn-dark{background:var(--marron);color:var(--crema-2)}
+.btn-dark:hover{background:var(--marron-dark)}
+.btn-outline{background:transparent;color:var(--marron);border-color:var(--marron)}
+.btn-outline:hover{background:var(--marron);color:#fff}
+.btn-sage{background:var(--salvia-dark);color:#fff}
+.btn-sage:hover{background:#56634C}
+.btn-block{width:100%}
+
+/* Barra superior */
+.topbar{background:var(--marron);color:var(--crema);text-align:center;font-size:.82rem;font-weight:600;padding:.55rem 1rem}
+.topbar strong{color:var(--ambar)}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,235,221,.94);backdrop-filter:blur(12px);
+  transition:box-shadow .3s;
+}
+header.scrolled{box-shadow:0 10px 30px -18px rgba(74,52,38,.45)}
+.header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.logo-icon{width:42px;height:42px;border-radius:50%;background:var(--ambar);display:grid;place-items:center;font-size:1.3rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.brand-name{font-size:1.45rem;font-weight:700;line-height:1}
+.logo small{display:block;font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-dark);font-weight:700;margin-top:.2rem}
+
+.menu-btn{display:grid;place-items:center;width:46px;height:46px;border:0;background:transparent;cursor:pointer;color:var(--marron)}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:24px;height:2px;background:currentColor;border-radius:99px;position:relative;transition:.3s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+nav{
+  display:none;position:absolute;top:100%;left:0;right:0;
+  background:var(--crema-2);padding:1rem 1.25rem 1.4rem;
+  flex-direction:column;box-shadow:0 24px 35px -24px rgba(74,52,38,.5);
+}
+nav.open{display:flex}
+nav a{text-decoration:none;font-weight:600;padding:.85rem .4rem;border-bottom:1px solid rgba(74,52,38,.08)}
+nav a.btn{border:0;color:var(--marron);margin-top:.8rem}
+
+/* Hero */
+.hero{position:relative;padding:3.2rem 0 4.5rem;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(217,149,59,.35),transparent 68%);right:-180px;top:-160px}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(138,154,123,.28),transparent 68%);left:-180px;bottom:-180px}
+.hero-grid{position:relative;z-index:1;display:grid;gap:2.6rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-dark);margin-bottom:1rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--ambar)}
+.hero h1{font-size:clamp(2.7rem,9vw,4.8rem);margin-bottom:1.1rem}
+.hero h1 em{color:var(--ambar-dark);font-weight:600}
+.hero-text p{color:var(--marron-2);font-size:1.06rem;max-width:560px;margin-bottom:1.8rem}
+.hero-actions{display:grid;gap:.8rem;margin-bottom:1.6rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none}
+.hero-points li{background:rgba(251,246,238,.9);border:1px solid rgba(138,154,123,.45);border-radius:999px;padding:.45rem .85rem;font-size:.82rem;font-weight:600}
+.hero-media{position:relative;max-width:520px;width:100%;margin-inline:auto}
+.hero-media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:34px;box-shadow:var(--shadow);border:6px solid rgba(255,255,255,.55)}
+.float-card{position:absolute;left:1rem;bottom:1rem;background:rgba(251,246,238,.96);border-radius:18px;padding:.9rem 1rem;box-shadow:var(--shadow);display:flex;gap:.8rem;align-items:center}
+.float-card b{font-family:'Playfair Display',serif;font-size:1.35rem;line-height:1;color:var(--ambar-dark)}
+.float-card span{display:block;font-size:.78rem;color:var(--marron-2);font-weight:600;line-height:1.3}
+.float-badge{position:absolute;top:1rem;right:1rem;background:var(--salvia-dark);color:#fff;border-radius:999px;padding:.5rem .85rem;font-size:.78rem;font-weight:800;box-shadow:var(--shadow)}
+
+/* Frase */
+.manifesto{background:var(--salvia-light);padding:3.4rem 0}
+.manifesto blockquote{font-family:'Playfair Display',serif;font-style:italic;text-align:center;font-size:clamp(1.3rem,3.4vw,1.8rem);max-width:850px;margin:auto;line-height:1.5}
+.manifesto strong{color:var(--salvia-dark);font-style:normal}
+
+/* Secciones */
+.section{padding:4.8rem 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 3rem}
+.section-head .eyebrow{justify-content:center}
+.section-head .eyebrow::after{content:"";width:28px;height:2px;background:var(--ambar)}
+.section-head h2{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:.8rem}
+.section-head p{color:var(--marron-2)}
+
+.product-layout{display:grid;gap:2rem;align-items:stretch;margin-bottom:2rem}
+.product-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:320px}
+.product-photo img{width:100%;height:100%;object-fit:cover}
+.benefits{display:grid;gap:1rem}
+.card{background:var(--crema-2);border-radius:var(--radius);padding:1.7rem;box-shadow:0 10px 28px -20px rgba(74,52,38,.45);transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .num{font-family:'Playfair Display',serif;font-style:italic;color:var(--ambar);font-size:2rem;line-height:1;margin-bottom:.7rem}
+.card h3{font-size:1.25rem;margin-bottom:.45rem}
+.card p{color:var(--marron-2);font-size:.94rem}
+
+.scents{background:var(--marron);color:var(--crema);border-radius:30px;padding:2.4rem 1.5rem;text-align:center;box-shadow:var(--shadow)}
+.scents h3{font-size:1.7rem;color:#fff;margin-bottom:.6rem}
+.scents p{color:#E9DAC7;max-width:620px;margin:0 auto 1.5rem;font-size:.95rem}
+.scent-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;list-style:none}
+.scent-list li{border-radius:999px;padding:.65rem 1rem;font-size:.88rem;font-weight:700;border:1.5px solid rgba(255,255,255,.35)}
+.scent-list .available{background:var(--ambar);color:var(--marron);border-color:var(--ambar)}
+.scent-list .soon{color:#DDE6D3;border-style:dashed}
+.scents small{display:block;margin-top:1.2rem;color:#CBD7BF;font-weight:600}
+
+/* Catálogo */
+.catalog{background:linear-gradient(180deg,var(--crema),#F0DFC7)}
+.products{display:grid;gap:1.5rem}
+.product{background:var(--crema-2);border-radius:28px;overflow:hidden;box-shadow:0 14px 32px -22px rgba(74,52,38,.55);display:flex;flex-direction:column;position:relative;transition:.3s}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.product.featured{border:2px solid var(--ambar)}
+.product-img{height:250px;overflow:hidden;background:var(--salvia-light)}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.product:hover .product-img img{transform:scale(1.05)}
+.tag{position:absolute;top:1rem;right:1rem;z-index:2;background:var(--ambar);color:var(--marron);font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:.45rem .7rem;border-radius:999px;box-shadow:var(--shadow)}
+.tag.sage{background:var(--salvia-dark);color:#fff}
+.product-body{padding:1.6rem;display:flex;flex-direction:column;flex:1}
+.product-body h3{font-size:1.45rem;margin-bottom:.25rem}
+.meta{color:var(--salvia-dark);font-weight:700;font-size:.86rem;margin-bottom:1rem}
+.features{list-style:none;margin-bottom:1.3rem;flex:1}
+.features li{position:relative;padding-left:1.55rem;margin-bottom:.5rem;color:var(--marron-2);font-size:.92rem}
+.features li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ambar-dark);font-weight:900}
+.promo{background:#FFF1DA;border-left:4px solid var(--ambar);padding:.75rem .9rem;border-radius:12px;font-size:.87rem;margin-bottom:1.1rem}
+.save{color:var(--salvia-dark);font-weight:800;font-size:.88rem;margin-bottom:1rem}
+.price{display:flex;align-items:baseline;gap:.3rem;margin-bottom:1.2rem}
+.price small{font-weight:700;color:var(--marron-2)}
+.price strong{font-size:2.45rem;line-height:1}
+.price span{color:var(--marron-2);font-size:.86rem;font-weight:600}
+.catalog-note{text-align:center;margin-top:2.2rem;color:var(--marron-2)}
+.catalog-note a{color:var(--salvia-dark);font-weight:800}
+
+/* Pedidos */
+.steps{list-style:none;display:grid;gap:1rem;margin-bottom:3.5rem}
+.step{background:var(--crema-2);border-radius:var(--radius);padding:1.5rem;display:flex;gap:1rem;box-shadow:0 10px 28px -20px rgba(74,52,38,.45)}
+.step-num{width:48px;height:48px;flex:0 0 auto;border-radius:50%;background:var(--salvia-light);color:var(--salvia-dark);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700}
+.step h3{font-size:1.12rem;margin-bottom:.2rem}
+.step p,.delivery-card p{color:var(--marron-2);font-size:.92rem}
+.subhead{text-align:center;max-width:620px;margin:0 auto 2.2rem}
+.subhead h3{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:.5rem}
+.subhead p{color:var(--marron-2)}
+.delivery{display:grid;gap:1rem}
+.delivery-card{background:var(--crema-2);border-top:5px solid var(--salvia);border-radius:var(--radius);padding:1.7rem;box-shadow:0 10px 28px -20px rgba(74,52,38,.45)}
+.delivery-card:nth-child(2){border-top-color:var(--ambar)}
+.delivery-card span{display:block;color:var(--salvia-dark);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.delivery-card h3{font-size:1.25rem;margin-bottom:.45rem}
+.direct{text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;margin-top:2.4rem}
+
+/* FAQ */
+.faq{max-width:820px;margin:3.5rem auto 0}
+.faq h3{text-align:center;font-size:1.7rem;margin-bottom:1.4rem}
+details{background:var(--crema-2);border-radius:16px;margin-bottom:.8rem;padding:1.1rem 1.25rem;box-shadow:0 8px 22px -18px rgba(74,52,38,.5)}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--marron-2);margin-top:.6rem;font-size:.94rem}
+
+/* Contacto */
+.contact-box{background:var(--marron);color:var(--crema);border-radius:32px;padding:2.6rem 1.5rem;display:grid;gap:2.2rem;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.contact-box::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(217,149,59,.38),transparent 70%);right:-130px;top:-130px}
+.contact-box h2{font-size:clamp(1.9rem,4vw,2.6rem);color:#fff;margin-bottom:.7rem}
+.contact-box p{color:#E9DAC7;max-width:500px}
+.contact-actions,.socials{position:relative;z-index:1;display:grid;gap:.9rem;align-content:center}
+.phone{text-align:center;color:#E9DAC7}
+.phone strong{color:var(--ambar);font-size:1.25rem}
+.social{display:flex;align-items:center;gap:.9rem;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:1rem 1.1rem;border-radius:18px;transition:.25s}
+.social:hover{background:rgba(255,255,255,.14);transform:translateX(4px)}
+.social-icon{width:44px;height:44px;border-radius:50%;background:var(--ambar);color:var(--marron);display:grid;place-items:center;flex:0 0 auto}
+.social-icon svg{width:21px;height:21px}
+.social strong{display:block;color:#fff;line-height:1.2}
+.social small{color:#D8C9B5}
+
+/* Footer */
+footer{background:var(--marron-dark);color:#D8C9B5;padding:3rem 0 2rem;font-size:.9rem}
+.footer-grid{display:grid;gap:1.8rem;text-align:center}
+footer .logo{justify-content:center;color:#fff}
+.footer-tag{font-family:'Playfair Display',serif;font-style:italic;color:var(--ambar);margin-top:.7rem}
+.footer-links{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:1.2rem}
+.footer-links a{text-decoration:none}
+.footer-links a:hover{color:var(--ambar)}
+.credits{border-top:1px solid rgba(255,255,255,.12);padding-top:1.3rem;line-height:1.7}
+.credits .school{color:#B9C6AE}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--salvia-dark);color:#fff;display:grid;place-items:center;box-shadow:0 16px 32px -12px rgba(74,52,38,.65);transition:.25s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:29px;height:29px}
+.wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(104,119,92,.45);animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.18);opacity:0}}
+
+/* Animación */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
+
+@media(min-width:640px){
+  .hero-actions{grid-template-columns:1fr 1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .products{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .delivery{grid-template-columns:repeat(3,1fr)}
+  .contact-box{grid-template-columns:1.05fr .95fr;padding:3.2rem}
+  .socials{grid-column:1/-1;grid-template-columns:1fr 1fr}
+}
+@media(min-width:960px){
+  .section{padding:6rem 0}
+  .menu-btn{display:none}
+  nav{display:flex;position:static;flex-direction:row;align-items:center;background:none;box-shadow:none;padding:0;gap:1.7rem}
+  nav a{border:0;padding:0;font-size:.92rem}
+  nav a.btn{margin:0;color:var(--marron);padding:.8rem 1.25rem;min-height:46px}
+  .hero{padding:5rem 0 6rem}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:4rem}
+  .hero-actions{display:flex}
+  .product-layout{grid-template-columns:.9fr 1.1fr}
+  .products{grid-template-columns:repeat(3,1fr)}
+  .product.featured{transform:translateY(-12px)}
+  .product.featured:hover{transform:translateY(-17px)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .step{flex-direction:column}
+  .contact-box{padding:4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- ============== ENCABEZADO ============== -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="Lumi Aroma, inicio">
-        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 4c-3 6-7 9-7 16a7 7 0 0 0 14 0c0-7-4-10-7-16z" fill="#D9953B"/>
-          <path d="M20 17c-1.5 3-3.5 4.5-3.5 8a3.5 3.5 0 0 0 7 0c0-3.5-2-5-3.5-8z" fill="#F5EBDD"/>
-          <rect x="7" y="31" width="26" height="4" rx="2" fill="#8A9A7B"/>
-        </svg>
-        <span>Lumi Aroma<small>Velas de soya</small></span>
+<div class="topbar">Lanzamiento: <strong>personalización GRATIS</strong> por tiempo limitado · Hecho a mano en Cajamarca</div>
+
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="logo" href="#inicio" aria-label="Lumi Aroma - Inicio">
+        <span class="logo-icon">🕯️</span>
+        <span><span class="brand-name">Lumi Aroma</span><small>Velas de soya</small></span>
       </a>
 
-      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <span></span>
-      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
 
-      <nav class="nav" id="menu" aria-label="Principal">
+      <nav id="menu" aria-label="Navegación principal">
         <a href="#producto">Producto</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#pedidos">Cómo pedir</a>
         <a href="#contacto">Contacto</a>
-        <a href="https://wa.me/51982130427" class="btn btn-ambar" data-wa="Hola Lumi Aroma, quiero hacer un pedido.">Pedir ahora</a>
+        <a class="btn btn-primary" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">Pedir ahora</a>
       </nav>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
+<main id="contenido">
 
-    <!-- ============== 1. HERO ============== -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-text reveal">
-          <span class="eyebrow">Hechas a mano en Cajamarca</span>
-          <h1>Enciende <em>tu calma</em></h1>
-          <p class="hero-sub">
-            Velas artesanales de cera de soya en vaso de vidrio reutilizable.
-            Unos 125 g de luz cálida que arden entre 22 y 26 horas para acompañar tus tardes.
-          </p>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <span class="eyebrow">Hechas a mano en Cajamarca</span>
+      <h1>Enciende <em>tu calma</em></h1>
+      <p>Velas artesanales de cera de soya en vaso de vidrio reutilizable. Aproximadamente 125 g de aroma y luz cálida, con una duración de 22 a 26 horas.</p>
 
-          <div class="hero-actions">
-            <a href="#catalogo" class="btn btn-ambar">Ver catálogo</a>
-            <a href="https://wa.me/51982130427" class="btn btn-outline" data-wa="Hola Lumi Aroma, quiero conocer sus velas y hacer un pedido.">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-              Pedir por WhatsApp
-            </a>
-          </div>
-
-          <div class="badges">
-            <span class="badge">🕯️ Cera de soya</span>
-            <span class="badge">♻️ Vaso reutilizable</span>
-            <span class="badge">⏳ 22–26 horas</span>
-            <span class="badge">✍️ Personalizable</span>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal" aria-hidden="true">
-          <svg viewBox="0 0 240 320">
-            <defs>
-              <linearGradient id="cera" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#FFFBF3"/>
-                <stop offset="1" stop-color="#E9D4B6"/>
-              </linearGradient>
-              <linearGradient id="llama" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#FFE3A8"/>
-                <stop offset="1" stop-color="#D9953B"/>
-              </linearGradient>
-              <linearGradient id="vidrio" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#8A9A7B" stop-opacity=".35"/>
-                <stop offset=".5" stop-color="#F5EBDD" stop-opacity=".25"/>
-                <stop offset="1" stop-color="#8A9A7B" stop-opacity=".35"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Llama -->
-            <g class="flame">
-              <path d="M120 22c-16 24-28 42-28 66a28 28 0 0 0 56 0c0-24-12-42-28-66z" fill="url(#llama)"/>
-              <path d="M120 70c-7 12-11 20-11 30a11 11 0 0 0 22 0c0-10-4-18-11-30z" fill="#FFF4DC" opacity=".85"/>
-            </g>
-
-            <!-- Mecha -->
-            <line x1="120" y1="104" x2="120" y2="124" stroke="#4A3426" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Cera -->
-            <rect x="46" y="124" width="148" height="162" rx="30" fill="url(#cera)"/>
-            <!-- Vaso -->
-            <rect x="36" y="112" width="168" height="186" rx="34" fill="url(#vidrio)" stroke="#D9953B" stroke-opacity=".55" stroke-width="2"/>
-            <!-- Reflejo -->
-            <rect x="52" y="140" width="10" height="120" rx="5" fill="#FFFFFF" opacity=".35"/>
-
-            <!-- Etiqueta -->
-            <rect x="80" y="184" width="80" height="54" rx="10" fill="#FBF6EE" stroke="#8A9A7B" stroke-width="1.5"/>
-            <text x="120" y="208" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-style="italic" fill="#4A3426">Lumi</text>
-            <text x="120" y="226" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" letter-spacing="2" fill="#6E7E61">AROMA</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== MENSAJE COMERCIAL ============== -->
-    <div class="manifesto">
-      <div class="container reveal">
-        <blockquote>
-          <strong>Haz una pausa.</strong> Enciende tu calma con Lumi Aroma: velas artesanales de soya,
-          hechas a mano en Cajamarca, para relajarte o regalar algo con significado.
-        </blockquote>
-      </div>
-    </div>
-
-    <!-- ============== 2. PRODUCTO Y BENEFICIOS ============== -->
-    <section id="producto">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Nuestro producto</span>
-          <h2>Una vela pensada para tu bienestar</h2>
-          <p>Cada vela se prepara a mano con cera de soya, cuidando el quemado, la duración y el aroma.</p>
-        </div>
-
-        <div class="benefits">
-          <article class="card reveal">
-            <div class="benefit-num">01</div>
-            <h3>Quemado limpio y natural</h3>
-            <p>La cera de soya, de origen vegetal, se consume de forma pareja y limpia, con menos hollín que otras ceras.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="benefit-num">02</div>
-            <h3>De 22 a 26 horas</h3>
-            <p>Cada vela de 125 g en su vaso de vidrio reutilizable acompaña varias tardes de calma.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="benefit-num">03</div>
-            <h3>Personalízala</h3>
-            <p>Agrega un nombre o una dedicatoria. Un regalo con significado que no se olvida.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="benefit-num">04</div>
-            <h3>Calidad aromática</h3>
-            <p>Lanzamos con vainilla cálida y preparamos nuevas fragancias para cada temporada.</p>
-          </article>
-        </div>
-
-        <div class="scents reveal">
-          <h3>Nuestros aromas</h3>
-          <p>Presentaciones con tapa de corcho en camino. Estas son las fragancias que estamos preparando.</p>
-          <ul class="scent-list">
-            <li class="scent live">Vainilla · Disponible</li>
-            <li class="scent soon">Frutal / cítrico · Próximamente</li>
-            <li class="scent soon">Rosas · Próximamente</li>
-            <li class="scent soon">Lavanda · Próximamente</li>
-            <li class="scent soon">Canela · Próximamente</li>
-          </ul>
-          <p class="scent-note">✦ Presentaciones con tapa de corcho en desarrollo</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== 3. CATÁLOGO Y PRECIOS ============== -->
-    <section id="catalogo" class="catalog">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Catálogo y precios</span>
-          <h2>Elige tu vela</h2>
-          <p>Precios en soles. Haz tu pedido directo por WhatsApp y lo coordinamos contigo.</p>
-        </div>
-
-        <div class="products">
-          <!-- Vela Clásica -->
-          <article class="product reveal">
-            <div class="art">
-              <div class="jar"><span>Vainilla</span></div>
-            </div>
-            <h3>Vela Clásica</h3>
-            <p class="meta">125 g · Aroma vainilla</p>
-            <ul class="features">
-              <li>Cera de soya en vaso de vidrio reutilizable</li>
-              <li>Entre 22 y 26 horas de duración</li>
-              <li>Quemado limpio y natural</li>
-            </ul>
-            <div class="price">
-              <span class="currency">S/</span>
-              <span class="amount">19.00</span>
-            </div>
-            <a href="https://wa.me/51982130427" class="btn btn-salvia btn-block"
-               data-wa="Hola Lumi Aroma, quiero pedir la Vela Clásica de vainilla (125 g) por S/ 19.00.">
-              Pedir esta vela
-            </a>
-          </article>
-
-          <!-- Vela Personalizada (destacada) -->
-          <article class="product featured reveal">
-            <span class="product-tag">Promo de lanzamiento</span>
-            <div class="art salvia">
-              <div class="jar"><span>Tu<br>nombre</span></div>
-            </div>
-            <h3>Vela Personalizada</h3>
-            <p class="meta">125 g · Con nombre o dedicatoria</p>
-            <ul class="features">
-              <li>Tu nombre o una dedicatoria especial</li>
-              <li>Ideal para cumpleaños, aniversarios o gracias</li>
-              <li>Misma cera de soya y duración de 22–26 h</li>
-            </ul>
-            <div class="promo-note">
-              <strong>Personalización gratuita</strong> durante el lanzamiento, por tiempo limitado.
-            </div>
-            <div class="price">
-              <span class="currency">S/</span>
-              <span class="amount">21.00</span>
-            </div>
-            <a href="https://wa.me/51982130427" class="btn btn-ambar btn-block"
-               data-wa="Hola Lumi Aroma, quiero pedir una Vela Personalizada (S/ 21.00). El nombre o dedicatoria que quiero es: ">
-              Quiero mi vela personalizada
-            </a>
-          </article>
-
-          <!-- Combo -->
-          <article class="product reveal">
-            <div class="art">
-              <div class="jar-combo">
-                <div class="pair">
-                  <div class="jar"><span>Calma</span></div>
-                  <div class="jar"><span>Calma</span></div>
-                </div>
-              </div>
-            </div>
-            <h3>Combo Calma x 2</h3>
-            <p class="meta">2 velas de 125 g · Aroma vainilla</p>
-            <ul class="features">
-              <li>Dos velas clásicas en vasos reutilizables</li>
-              <li>Perfecto para regalar o compartir</li>
-              <li>Cada vela sale a S/ 18.00</li>
-            </ul>
-            <div class="price">
-              <span class="currency">S/</span>
-              <span class="amount">36.00</span>
-              <span class="per">S/ 18.00 c/u</span>
-            </div>
-            <p class="saving">Ahorras S/ 2.00 frente a comprar dos velas clásicas.</p>
-            <a href="https://wa.me/51982130427" class="btn btn-salvia btn-block"
-               data-wa="Hola Lumi Aroma, quiero pedir el Combo Calma x 2 velas (S/ 36.00).">
-              Pedir el combo
-            </a>
-          </article>
-        </div>
-
-        <p class="catalog-foot">¿Tienes otra idea? <a href="https://wa.me/51982130427" data-wa="Hola Lumi Aroma, tengo una idea especial para una vela. ¿Podemos conversar?">Escríbenos por WhatsApp</a></p>
-      </div>
-    </section>
-
-    <!-- ============== 4. CÓMO PEDIR Y ENTREGAS ============== -->
-    <section id="pedidos">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Cómo pedir</span>
-          <h2>Simple, directo y cercano</h2>
-          <p>Trabajamos con venta directa, sin intermediarios. Tu pedido llega a nuestras manos y a las tuyas.</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <div class="step-num">1</div>
-            <div>
-              <h3>Elige tu vela</h3>
-              <p>Clásica, personalizada o el combo para dos.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <div class="step-num">2</div>
-            <div>
-              <h3>Escríbenos</h3>
-              <p>Envía tu pedido por WhatsApp al 982 130 427.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <div class="step-num">3</div>
-            <div>
-              <h3>Coordinamos</h3>
-              <p>Acordamos entrega en persona o delivery local.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <div class="step-num">4</div>
-            <div>
-              <h3>Enciende tu calma</h3>
-              <p>Haz una pausa y disfruta cada momento.</p>
-            </div>
-          </li>
-        </ol>
-
-        <h3 class="sub-title reveal">Entregas en Cajamarca</h3>
-        <p class="sub-lead reveal">Elige la opción que te quede mejor.</p>
-
-        <div class="delivery">
-          <article class="card reveal">
-            <span class="tag">Sin recargo</span>
-            <h3>Entrega en persona</h3>
-            <p>Nos encontramos en puntos céntricos de Cajamarca o en el colegio, sin costo adicional.</p>
-          </article>
-
-          <article class="card reveal">
-            <span class="tag">Delivery local</span>
-            <h3>Te lo llevamos</h3>
-            <p>Envío dentro de Cajamarca. El costo depende de la distancia; confírmalo al hacer tu pedido.</p>
-          </article>
-
-          <article class="card reveal">
-            <span class="tag">Pruébalas primero</span>
-            <h3>Muestras aromáticas</h3>
-            <p>Ven en persona, huele nuestras fragancias y elige la que más te inspire.</p>
-          </article>
-        </div>
-
-        <p class="direct-sale reveal">Venta directa, sin intermediarios: lo que ves es lo que hacemos a mano.</p>
-      </div>
-    </section>
-
-    <!-- ============== 5. CONTACTO Y REDES ============== -->
-    <section id="contacto">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <span class="eyebrow">Contacto</span>
-            <h2>¿Lista para tu próxima pausa?</h2>
-            <p>Escríbenos y te ayudamos a elegir tu vela, personalizarla o preparar un regalo especial.</p>
-          </div>
-
-          <div class="contact-cta">
-            <a href="https://wa.me/51982130427" class="btn btn-ambar btn-block" data-wa="Hola Lumi Aroma, quiero hacer un pedido.">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-              Escribir por WhatsApp
-            </a>
-            <p class="phone">Número: <strong>982 130 427</strong></p>
-          </div>
-
-          <div class="socials">
-            <a href="https://www.tiktok.com/@lumiaroma" class="social" target="_blank" rel="noopener">
-              <span class="social-icon">T</span>
-              <span>
-                <strong>TikTok</strong>
-                <small>@lumiaroma</small>
-              </span>
-            </a>
-            <a href="https://www.instagram.com/lumiaroma/" class="social" target="_blank" rel="noopener">
-              <span class="social-icon">I</span>
-              <span>
-                <strong>Instagram</strong>
-                <small>@lumiaroma</small>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============== PIE DE PÁGINA ============== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#top" class="logo">
-          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 4c-3 6-7 9-7 16a7 7 0 0 0 14 0c0-7-4-10-7-16z" fill="#D9953B"/>
-            <path d="M20 17c-1.5 3-3.5 4.5-3.5 8a3.5 3.5 0 0 0 7 0c0-3.5-2-5-3.5-8z" fill="#F5EBDD"/>
-            <rect x="7" y="31" width="26" height="4" rx="2" fill="#8A9A7B"/>
-          </svg>
-          <span>Lumi Aroma<small>Velas de soya</small></span>
-        </a>
-        <p class="footer-tagline">Enciende tu calma</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-outline" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20velas." target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
 
-      <ul class="footer-links">
-        <li><a href="#producto">Producto</a></li>
-        <li><a href="#catalogo">Catálogo</a></li>
-        <li><a href="#pedidos">Cómo pedir</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+      <ul class="hero-points">
+        <li>Cera de soya</li>
+        <li>Vaso reutilizable</li>
+        <li>22 a 26 horas</li>
+        <li>Personalizable</li>
       </ul>
+    </div>
 
-      <div class="footer-credits">
-        <p>© <span id="year"></span> Lumi Aroma — Cajamarca, Perú. Todos los derechos reservados.</p>
-        <p class="school">Proyecto de Educación para el Trabajo · I.E. 82019 La Florida</p>
+    <div class="hero-media reveal">
+      <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=1200&auto=format&fit=crop" alt="Vela artesanal encendida creando un ambiente cálido y relajante" width="900" height="1125" fetchpriority="high">
+      <span class="float-badge">Cera de soya</span>
+      <div class="float-card"><b>22-26 h</b><span>de duración<br>aproximada</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="manifesto">
+  <div class="container reveal">
+    <blockquote><strong>Haz una pausa.</strong> Enciende tu calma con Lumi Aroma: velas artesanales de soya, hechas a mano en Cajamarca, para relajarte o regalar algo con significado.</blockquote>
+  </div>
+</div>
+
+<!-- PRODUCTO -->
+<section class="section" id="producto">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nuestro producto</span>
+      <h2>Calma hecha a mano</h2>
+      <p>Cuidamos cada detalle: el quemado, la duración, el aroma y la presentación de cada vela.</p>
+    </div>
+
+    <div class="product-layout">
+      <div class="product-photo reveal">
+        <img src="https://images.unsplash.com/photo-1596433809252-260c2745dfdd?q=80&w=1000&auto=format&fit=crop" alt="Elaboración artesanal de velas de soya" width="800" height="1000" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=1000&auto=format&fit=crop';">
+      </div>
+
+      <div class="benefits">
+        <article class="card reveal"><div class="num">01</div><h3>Quemado limpio y natural</h3><p>La cera de soya es de origen vegetal y permite un quemado parejo, limpio y agradable para tus espacios.</p></article>
+        <article class="card reveal"><div class="num">02</div><h3>22 a 26 horas de duración</h3><p>Cada vela de aproximadamente 125 g está pensada para acompañarte durante varias tardes de descanso.</p></article>
+        <article class="card reveal"><div class="num">03</div><h3>Un regalo con significado</h3><p>Agrega un nombre o una dedicatoria especial y convierte tu vela en un detalle único e inolvidable.</p></article>
+        <article class="card reveal"><div class="num">04</div><h3>Calidad aromática</h3><p>Iniciamos con el aroma cálido de la vainilla y estamos preparando nuevas fragancias para ti.</p></article>
       </div>
     </div>
-  </footer>
 
-  <!-- Botón flotante WhatsApp -->
-  <a href="https://wa.me/51982130427" class="wa-float" aria-label="Escribir por WhatsApp" data-wa="Hola Lumi Aroma, quiero hacer un pedido.">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-  </a>
+    <div class="scents reveal">
+      <h3>Nuestros aromas</h3>
+      <p>Comenzamos con vainilla y pronto sumaremos nuevas fragancias en presentaciones con tapa de corcho.</p>
+      <ul class="scent-list">
+        <li class="available">Vainilla · Disponible</li>
+        <li class="soon">Frutal / Cítrico · Próximamente</li>
+        <li class="soon">Rosas · Próximamente</li>
+        <li class="soon">Lavanda · Próximamente</li>
+        <li class="soon">Canela · Próximamente</li>
+      </ul>
+      <small>Presentaciones con tapa de corcho en desarrollo</small>
+    </div>
+  </div>
+</section>
 
-  <script>
-    // Activa animaciones solo si hay JavaScript
-    document.documentElement.classList.add('js');
+<!-- CATÁLOGO -->
+<section class="section catalog" id="catalogo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Catálogo y precios</span>
+      <h2>Elige tu vela</h2>
+      <p>Precios en soles. Pide directamente por WhatsApp y coordinamos tu entrega.</p>
+    </div>
 
-    // Menú móvil
-    const toggle = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('menu');
+    <div class="products">
 
-    toggle.addEventListener('click', () => {
-      const abierto = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', abierto);
-      toggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+      <article class="product reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=900&auto=format&fit=crop" alt="Vela clásica artesanal de vainilla en vaso de vidrio" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=900&auto=format&fit=crop';">
+        </div>
+        <div class="product-body">
+          <h3>Vela Clásica</h3>
+          <p class="meta">125 g · Aroma a vainilla</p>
+          <ul class="features">
+            <li>Cera de soya artesanal</li>
+            <li>Vaso de vidrio reutilizable</li>
+            <li>Duración de 22 a 26 horas</li>
+            <li>Quemado limpio y natural</li>
+          </ul>
+          <div class="price"><small>S/</small><strong>19.00</strong></div>
+          <a class="btn btn-sage btn-block" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20la%20Vela%20Cl%C3%A1sica%20de%20vainilla%20(125%20g)%20por%20S%2F%2019.00." target="_blank" rel="noopener">Pedir esta vela</a>
+        </div>
+      </article>
+
+      <article class="product featured reveal">
+        <span class="tag">Promo de lanzamiento</span>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1608181831718-c9ffd8728e94?q=80&w=900&auto=format&fit=crop" alt="Vela personalizada ideal para regalar con nombre o dedicatoria" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=900&auto=format&fit=crop';">
+        </div>
+        <div class="product-body">
+          <h3>Vela Personalizada</h3>
+          <p class="meta">125 g · Nombre o dedicatoria</p>
+          <ul class="features">
+            <li>Nombre o mensaje especial</li>
+            <li>Ideal para regalar</li>
+            <li>Cera de soya en vaso reutilizable</li>
+            <li>Duración de 22 a 26 horas</li>
+          </ul>
+          <div class="promo"><strong>Personalización gratuita</strong> por lanzamiento, por tiempo limitado.</div>
+          <div class="price"><small>S/</small><strong>21.00</strong></div>
+          <a class="btn btn-primary btn-block" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20una%20Vela%20Personalizada%20por%20S%2F%2021.00.%20Mi%20nombre%20o%20dedicatoria%20es%3A%20" target="_blank" rel="noopener">Quiero personalizarla</a>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <span class="tag sage">Ahorra S/ 2.00</span>
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1602827114685-efbb2717da9f?q=80&w=900&auto=format&fit=crop" alt="Combo de dos velas artesanales de soya para regalar o compartir" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=900&auto=format&fit=crop';">
+        </div>
+        <div class="product-body">
+          <h3>Combo Calma x 2</h3>
+          <p class="meta">2 velas de 125 g · Vainilla</p>
+          <ul class="features">
+            <li>Dos velas clásicas</li>
+            <li>Perfecto para compartir</li>
+            <li>Vasos de vidrio reutilizables</li>
+            <li>44 a 52 horas en total</li>
+          </ul>
+          <div class="price"><small>S/</small><strong>36.00</strong><span>S/ 18.00 c/u</span></div>
+          <p class="save">Ahorras S/ 2.00 en comparación con dos velas individuales.</p>
+          <a class="btn btn-sage btn-block" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20el%20Combo%20Calma%20x2%20por%20S%2F%2036.00." target="_blank" rel="noopener">Pedir el combo</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="catalog-note">¿Quieres un pedido especial? <a href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20tengo%20una%20idea%20especial%20para%20una%20vela." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+  </div>
+</section>
+
+<!-- PEDIDOS -->
+<section class="section" id="pedidos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo pedir</span>
+      <h2>Simple, directo y cercano</h2>
+      <p>Venta directa, sin intermediarios. Tú nos escribes y nosotros preparamos tu vela.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step reveal"><span class="step-num">1</span><div><h3>Elige tu vela</h3><p>Clásica, personalizada o Combo Calma x 2.</p></div></li>
+      <li class="step reveal"><span class="step-num">2</span><div><h3>Escríbenos</h3><p>Haz tu pedido al WhatsApp 982 130 427.</p></div></li>
+      <li class="step reveal"><span class="step-num">3</span><div><h3>Coordinamos</h3><p>Acordamos la entrega en persona o por delivery local.</p></div></li>
+      <li class="step reveal"><span class="step-num">4</span><div><h3>Enciende tu calma</h3><p>Recibe tu vela, haz una pausa y disfrútala.</p></div></li>
+    </ol>
+
+    <div class="subhead reveal">
+      <h3>Entregas en Cajamarca</h3>
+      <p>Elige la alternativa que te resulte más cómoda.</p>
+    </div>
+
+    <div class="delivery">
+      <article class="delivery-card reveal"><span>Sin recargo</span><h3>Entrega en persona</h3><p>En puntos céntricos de Cajamarca o en el colegio, sin costo adicional.</p></article>
+      <article class="delivery-card reveal"><span>Delivery local</span><h3>Hasta tu puerta</h3><p>Delivery dentro de Cajamarca. El costo se coordina según la distancia.</p></article>
+      <article class="delivery-card reveal"><span>Conócelas primero</span><h3>Muestras aromáticas</h3><p>Puedes probar nuestras muestras en persona y elegir tu aroma favorito.</p></article>
+    </div>
+
+    <p class="direct reveal">Venta directa, sin intermediarios: de nuestras manos a las tuyas.</p>
+
+    <div class="faq reveal">
+      <h3>Preguntas frecuentes</h3>
+      <details><summary>¿Cuánto dura cada vela?</summary><p>Cada vela de aproximadamente 125 g dura entre 22 y 26 horas, dependiendo del uso y del cuidado de la mecha.</p></details>
+      <details><summary>¿La personalización tiene costo?</summary><p>Durante el lanzamiento, la personalización con nombre o dedicatoria es gratuita por tiempo limitado. La Vela Personalizada cuesta S/ 21.00.</p></details>
+      <details><summary>¿Dónde entregan?</summary><p>Entregamos sin recargo en puntos céntricos de Cajamarca o en el colegio. También ofrecemos delivery local según distancia.</p></details>
+      <details><summary>¿Qué aromas habrá próximamente?</summary><p>Estamos preparando frutal/cítrico, rosas, lavanda y canela, además de presentaciones con tapa de corcho.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto" style="padding-top:1rem">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <span class="eyebrow" style="color:#CBD7BF">Contacto</span>
+        <h2>¿Lista para tu próxima pausa?</h2>
+        <p>Escríbenos para pedir tu vela, personalizar un regalo o resolver cualquier duda. Te respondemos directamente, sin intermediarios.</p>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-block" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <p class="phone">Número directo: <strong>982 130 427</strong></p>
+        <a class="btn btn-outline btn-block" style="color:#fff;border-color:#fff" href="#catalogo">Ver catálogo nuevamente</a>
+      </div>
+
+      <div class="socials">
+        <a class="social" href="https://www.tiktok.com/@lumiaroma" target="_blank" rel="noopener">
+          <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.28-.02.58.01.88.07V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg></span>
+          <span><strong>TikTok</strong><small>@lumiaroma</small></span>
+        </a>
+
+        <a class="social" href="https://www.instagram.com/lumiaroma" target="_blank" rel="noopener">
+          <span class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span><strong>Instagram</strong><small>@lumiaroma</small></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="#inicio"><span class="logo-icon">🕯️</span><span><span class="brand-name">Lumi Aroma</span><small style="color:#B9C6AE">Velas de soya</small></span></a>
+      <p class="footer-tag">Enciende tu calma</p>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="#producto">Producto</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#pedidos">Cómo pedir</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <div class="credits">
+      <p>© <span id="year">2026</span> Lumi Aroma — Cajamarca, Perú. Todos los derechos reservados.</p>
+      <p class="school">Proyecto de Educación para el Trabajo · I.E. 82019 La Florida</p>
+      <p>Velas artesanales de cera de soya, hechas a mano con dedicación.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/51982130427?text=Hola%20Lumi%20Aroma%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('menu');
+  var header = document.getElementById('header');
+  var year = document.getElementById('year');
+
+  if(year){ year.textContent = new Date().getFullYear(); }
+
+  if(menuBtn && menu){
+    menuBtn.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     });
 
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
+    menu.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
         menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Abrir menú');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.setAttribute('aria-label','Abrir menú');
       });
     });
 
-    // Sombra del encabezado al hacer scroll
-    const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-
-    // Enlaces de WhatsApp con mensaje prellenado
-    const WA_BASE = 'https://wa.me/51982130427';
-    document.querySelectorAll('[data-wa]').forEach(el => {
-      el.href = `${WA_BASE}?text=${encodeURIComponent(el.dataset.wa)}`;
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && menu.classList.contains('open')){
+        menu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.focus();
+      }
     });
+  }
 
-    // Revelado suave al hacer scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
+  if(header){
+    var onScroll = function(){
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
+  var revealItems = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && revealItems.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, {threshold: .12});
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    revealItems.forEach(function(item){ observer.observe(item); });
+  } else {
+    revealItems.forEach(function(item){ item.classList.add('visible'); });
+  }
+})();
+</script>
 
-    // Año actual en el pie de página
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
   </html>
